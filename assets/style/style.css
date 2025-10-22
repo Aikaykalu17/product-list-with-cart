@@ -1,0 +1,868 @@
+:root {
+  --background-color: hsl(13, 31%, 94%);
+  --category-color: hsl(7, 20%, 60%);
+  --price-color: hsl(14, 86%, 42%);
+  --display-cart-bg: hsl(20, 50%, 98%);
+  --white-color: hsl(0, 0%, 100%);
+  --border-bottom-color: hsl(14, 25%, 72%);
+  --black-color: #000;
+  --blurred-bg: rgba(0, 0, 0, 0.4);
+  --green-color: hsl(120, 100%, 50%);
+  --rose-color: hsl(12, 20%, 44%);
+  --rose-color-mid: hsl(14, 65%, 9%);
+}
+
+@font-face {
+  font-family: 'Red Hat Text';
+  src: url(/assets/fonts/RedHatText-VariableFont_wght.ttf);
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Red Hat Text';
+  src: url(/assets/fonts/RedHatText-Italic-VariableFont_wght.ttf);
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Red Hat Text';
+  src: url(/assets/fonts/static/RedHatText-Regular.ttf);
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Red Hat Text';
+  src: url(/assets/fonts/static/RedHatText-SemiBold.ttf);
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Red Hat Text';
+  src: url(/assets/fonts/static/RedHatText-Bold.ttf);
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: 'Red Hat Text', sans-serif;
+}
+
+/* Styling to prvent Flash of unstyled content (FUOC) */
+#app-container {
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.initialised {
+  opacity: 1 !important;
+}
+
+/* ///////////////////////////// */
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  font-family: 'Red Hat Text', sans-serif;
+  background-color: var(--background-color);
+  width: 100%;
+  height: 100%;
+}
+
+main {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 2rem;
+  height: 100%;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+/* Styling to override the class selector, so that the hidden attribute works, by giving it a high specificity */
+
+.hidden {
+  display: none !important;
+}
+
+/* //////////////////////////// */
+
+/* Styling for the logo description, cart-svg, cart-svg span, flex and grid container */
+.flex-grid-container {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: auto;
+  height: 100%;
+}
+
+.logo-desc {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.cart-span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform: translate(50%, -50%);
+  color: var(--price-color);
+  font-size: 0.6em;
+  height: 2em;
+  width: 2em;
+  border-radius: 50%;
+  background-color: var(--price-color);
+  color: var(--white-color);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.logo-desc-h1 {
+  font-weight: 700;
+}
+
+.cart-div {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* ///////////////////////// */
+
+/* Styling for the grid container and grid boxes */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 0fr);
+  gap: 3.5rem;
+}
+
+.grid-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  height: 100%;
+  width: 15rem;
+}
+
+/* /////////////////////////////////////// */
+
+/* Styling for all the images divs and images */
+
+.img-bg.active-product {
+  outline: 2px solid var(--price-color);
+  border-radius: 10px;
+}
+
+.waffle-img,
+.creme-brulee-img,
+.macaron-img,
+.tiramisu-img,
+.baklava-img,
+.meringue-img,
+.macaron-img,
+.velvet-cake-img,
+.brownie-img,
+.panna-cotta-img {
+  display: block;
+  border-radius: 10px;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ///////////////////////////// */
+
+/* Styling for the category, name, and price */
+.parent-div {
+  display: flex;
+  flex-direction: column;
+  height: 5rem;
+  justify-content: flex-end;
+}
+
+.p-category {
+  font-size: 0.8rem;
+  color: var(--category-color);
+}
+
+.p-name {
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+
+.p-price {
+  color: var(--price-color);
+}
+
+/* ////////////////////////////////////// */
+
+/* Styling for the cart div and cart svgs */
+.btn-div {
+  max-width: max-content;
+  position: absolute;
+  bottom: 4rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.cart-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  height: 2.2rem;
+  width: 8rem;
+  border-radius: 2rem;
+  border: none;
+  outline: 1px solid var(--price-color);
+  cursor: pointer;
+}
+
+.btn-value {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 2.2rem;
+  width: 8rem;
+  border-radius: 2rem;
+  border: none;
+  outline: 1px solid var(--price-color);
+  background-color: var(--price-color);
+  cursor: pointer;
+}
+
+.decrement-svg,
+.increment-svg {
+  border-radius: 50%;
+  border: 1px solid var(--white-color);
+  padding: 0.2rem;
+  width: 1.2rem;
+  height: 1.3rem;
+  object-fit: contain;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.value-span {
+  color: var(--white-color);
+}
+
+/* //////////////////////////////////////////////////// */
+
+/* Styling for the display cart section*/
+
+.display-cart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  max-height: 22rem;
+  height: auto;
+  overflow-y: auto;
+  width: 23rem;
+  background-color: var(--display-cart-bg);
+  border-radius: 1rem;
+  padding: 2rem 0rem;
+}
+
+.display-cart-div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  gap: 1rem;
+  width: 90%;
+  height: auto;
+}
+
+.cart-quantity {
+  width: 100%;
+}
+
+.cart-h2 {
+  color: var(--price-color);
+}
+
+.cart-summary-footer.hidden {
+  display: none;
+}
+
+.cart-summary-footer {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cart-details-list.active {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+.item-name {
+  color: var(--rose-color-mid);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.quantity-display {
+  color: var(--price-color);
+  font-weight: 600;
+}
+
+.item-details {
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--category-color);
+}
+
+.items-details-row {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+}
+
+.line-total {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--rose-color-mid);
+}
+
+.line-total-div {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 2rem;
+}
+
+.line-total-div.line-active {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 2rem;
+}
+
+.order-total-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.order-total-amount,
+.order-total-amount-currency {
+  font-size: 2rem;
+  color: var(--black-color);
+  font-weight: 700;
+}
+
+.cart-item-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  width: 98%;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.3rem;
+  position: relative;
+  transition: width 0.5s ease-in-out;
+}
+
+.cart-item-row::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: 1px;
+  background-color: var(--border-bottom-color);
+  transform: translateX(-50%);
+  width: 100%;
+}
+
+.cart-details-list.active .cart-item-row::after {
+  width: 100%;
+}
+
+.remove-item-btn {
+  border: none;
+  border-radius: 50%;
+  height: 1.2rem;
+  width: 1.2rem;
+  cursor: pointer;
+}
+
+.delivery-note {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-evenly;
+  height: 3rem;
+  width: 20rem;
+  background-color: var(--background-color);
+  border-radius: 1rem;
+}
+
+.delivery-bold {
+  font-weight: 700;
+  color: var(--black-color);
+}
+
+.confirm-order-btn {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  height: 3rem;
+  width: 20rem;
+  border-radius: 1rem;
+  border: none;
+  background-color: var(--price-color);
+  color: var(--white-color);
+  font-size: 1rem;
+  font-weight: 400;
+  cursor: pointer;
+  font-family: 'Red Hat Text', sans-serif;
+  transition: var(--background-color) 0.2s ease-in-out;
+}
+
+.confirm-order-btn:hover {
+  background-color: var(--rose-color-mid);
+  color: var(--white-color);
+  transition-delay: 0.5s;
+}
+
+/* ////////////////////////////////////////////////// */
+
+/* Styling for the modal */
+
+/* This covers the entire screen */
+
+.modal-overlay {
+  display: none;
+}
+
+.modal-overlay.hide {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* /////////////////////////////////////////// */
+
+/* Styling for thhe backdrop that creates the blurred dimmed background */
+
+.modal-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--blurred-bg);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+/* /////////////////////////////////////// */
+
+/* Styling for the content box: The white box in the center  */
+
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--white-color);
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0, 0.2);
+  z-index: 1001;
+  width: 90%;
+  max-width: 400px;
+  max-height: 500px;
+  height: auto;
+  overflow-y: auto;
+}
+
+.img-thumbnail {
+  height: 4rem;
+  width: 4rem;
+}
+
+.modal-header {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.25rem;
+}
+
+.modal-p {
+  font-size: 0.8rem;
+  color: var(--category-color);
+}
+
+.check-icon {
+  color: var(--green-color);
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.confirm-cancel {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  cursor: pointer;
+  margin-bottom: 0.5rem;
+}
+
+/* //////////////////////////////////// */
+
+/* The cart summary section inside the modal */
+
+.modal-cart-summary {
+  background-color: var(--background-color);
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.modal-footer {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.start-new-order-btn {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  height: 3rem;
+  max-height: 2.5rem;
+  width: 22rem;
+  border-radius: 1rem;
+  border: none;
+  background-color: var(--price-color);
+  color: var(--white-color);
+  font-size: 1rem;
+  font-weight: 400;
+  cursor: pointer;
+  font-family: 'Red Hat Text', sans-serif;
+}
+
+/* Styling for the image thumbnail */
+.img-thumbnail {
+  border-radius: 0.5rem;
+}
+
+/* //////////////////////////////// */
+
+/* /////////////////////////////////////////////// */
+
+/* /////////////////////////////////////////////// */
+
+/* Styling for the copyright */
+
+.attribution {
+  font-size: 0.7rem;
+  text-align: center;
+}
+
+.attribution a {
+  color: hsl(228, 45%, 44%);
+}
+
+/* //////////////////////////// */
+
+/* MEDIA QUERIES */
+@media (max-width: 1250px) {
+  main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    height: 100%;
+    width: 100%;
+    margin-top: 2rem;
+  }
+
+  .grid-container {
+    display: grid;
+    grid-template-columns: repeat(2, 0fr);
+    gap: 3.5rem;
+  }
+
+  .display-cart {
+    margin-bottom: 2rem;
+  }
+}
+
+@media (max-width: 468px) {
+  main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin-top: 0.7rem;
+  }
+
+  .logo-desc {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 90%;
+  }
+
+  .grid-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .grid-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    height: 100%;
+    width: 90%;
+  }
+
+  .flex-grid-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+    height: 100%;
+  }
+
+  .btn-div {
+    max-width: max-content;
+    position: absolute;
+    bottom: 4.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .display-cart {
+    width: 90%;
+    margin-bottom: 2rem;
+  }
+
+  .img-thumbnail {
+    height: 4rem;
+    width: 4rem;
+  }
+
+  .modal-content {
+    width: 100%;
+  }
+
+  .start-new-order-btn {
+    width: 100%;
+    font-size: 0.8rem;
+    border-radius: 0.8rem;
+  }
+}
+
+@media (max-width: 375px) {
+  main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .logo-desc {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 90%;
+  }
+
+  .grid-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .grid-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    height: 100%;
+    width: 90%;
+  }
+
+  .flex-grid-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+    height: 100%;
+  }
+
+  .btn-div {
+    max-width: max-content;
+    position: absolute;
+    bottom: 23%;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .display-cart {
+    width: 20rem;
+    width: 90%;
+    margin-bottom: 2rem;
+  }
+
+  .order-total-amount,
+  .order-total-amount-currency {
+    font-size: 1.2rem;
+    color: var(--black-color);
+    font-weight: 700;
+  }
+
+  .img-thumbnail {
+    height: 4rem;
+    width: 4rem;
+  }
+
+  .modal-content {
+    width: 100%;
+  }
+
+  .start-new-order-btn {
+    width: 100%;
+    font-size: 0.8rem;
+    border-radius: 0.8rem;
+  }
+}
+
+@media (orientation: landscape) and (max-width: 960px) {
+  main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    height: 100%;
+    width: 100%;
+    margin-top: 2rem;
+  }
+
+  .btn-div {
+    max-width: max-content;
+    position: absolute;
+    bottom: 4.3rem;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .modal-content {
+    height: 80%;
+    max-height: calc(360 / 10 * 1rem);
+    width: 100%;
+  }
+}
+
+@media (orientation: landscape) and (max-width: 660px) {
+  main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    height: 100%;
+    width: 100%;
+    margin-top: 2rem;
+  }
+
+  .grid-container {
+    display: grid;
+    grid-template-columns: repeat(2, 0fr);
+    gap: 3.5rem;
+  }
+
+  .btn-div {
+    max-width: max-content;
+    position: absolute;
+    bottom: 27%;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .display-cart {
+    margin-bottom: 2rem;
+  }
+
+  .modal-content {
+    height: 80%;
+    max-height: calc(360 / 16 * 1rem);
+    width: 100%;
+  }
+
+  .img-thumbnail {
+    border-radius: 0.5rem;
+  }
+}
+
+/* ///////////////////////////////////////////////////////////////////////////////////////////// */

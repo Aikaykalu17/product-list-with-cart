@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+
+    <title>Frontend Mentor | Product list with cart</title>
+
+    <link rel="stylesheet" href="/assets/style/style.css" />
+    <script defer type="module" src="/assets/script/main.js"></script>
+  </head>
+
+  <body id="app-container">
+    <main>
+      <section class="flex-grid-container">
+        <div class="logo-desc">
+          <h1 class="logo-desc-h1">Desserts</h1>
+          <div class="cart-div">
+            <svg
+              <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="hsl(14, 86%, 42%)"
+              stroke-width="2"
+            >
+              <circle cx="9" cy="21" r="1" />
+              <circle cx="20" cy="21" r="1" />
+              <path
+                d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"
+              />
+            </svg>
+            <span class="cart-span">0</span>
+          </div>
+        </div>
+        <div class="grid-container">
+          <div class="grid-box box" data-id="Waffle with Berries">
+            <div class="img-bg">
+              <picture>
+                <source
+                  media="(min-width: 1025px)"
+                  srcset="/assets/images/image-waffle-desktop.jpg"
+                />
+                <source
+                  media="(min-width: 768px) and (max-width: 1024px)"
+                  srcset="/assets/images/image-waffle-tablet.jpg"
+                />
+                <source
+                  media="(max-width: 767px)"
+                  srcset="/assets/images/image-waffle-mobile.jpg"
+                />
+                <img
+                  src="/assets/images/image-waffle-desktop.jpg"
+                  alt="waffle breakfast"
+                  class="waffle-img"
+                />
+              </picture>
+            </div>
+            <div class="btn-div">
+              <button class="cart-btn">
+                <img src="/assets/images/icon-add-to-cart.svg" alt="" />Add to
+                cart
+              </button>
+              <button class="btn-value" hidden>
+                <img
+                  src="/assets/images/icon-decrement-quantity.svg"
+                  alt="decrement-svg"
+                  class="decrement-svg"
+                />
+                <span class="value-span">0</span>
+                <img
+                  src="/assets/images/icon-increment-quantity.svg"
+                  alt="increment-svg"
+                  class="increment-svg"
+                />
+              </button>
+            </div>
+          </div>
+          <div class="grid-box box" data-id="Vanilla Bean Crème Brûlée">
+            <div class="img-bg">
+              <picture>
+                <source
+                  media="(min-width: 1025px)"
+                  srcset="/assets/images/image-creme-brulee-desktop.jpg"
+                />
+                <source
+                  media="(min-width: 768px) and (max-width: 1024px)"
+                  srcset="/assets/images/image-creme-brulee-tablet.jpg"
+                />
+                <source
+                  media="(max-width: 767px)"
+                  srcset="/assets/images/image-creme-brulee-mobile.jpg"
+                />
+                <img
+                  src="/assets/images/image-creme-brulee-desktop.jpg"
+                  alt="creme brulee breakfast"
+                  class="creme-brulee-img"
+                />
+              </picture>
+            </div>
+            <div class="btn-div">
+              <button class="cart-btn">
+                <img src="/assets/images/icon-add-to-cart.svg" alt="" />Add to
+                cart
+              </button>
+              <button class="btn-value" hidden>
+                <img
+                  src="/assets/images/icon-decrement-quantity.svg"
+                  alt="decrement-svg"
+                  class="decrement-svg"
+                />
+                <span class="value-span">0</span>
+                <img
+                  src="/assets/images/icon-increment-quantity.svg"
+                  alt="increment-svg"
+                  class="increment-svg"
+                />
+              </button>
+            </div>
+          </div>
+          <div class="grid-box box" data-id="Macaron Mix of Five">
+            <div class="img-bg">
+              <picture>
+                <source
+                  media="(min-width: 1025px)"
+                  srcset="/assets/images/image-macaron-desktop.jpg"
+                />
+                <source
+                  media="(min-width: 768px) and (max-width: 1024px)"
+                  srcset="/assets/images/image-macaron-tablet.jpg"
+                />
+                <source
+                  media="(max-width: 767px)"
+                  srcset="/assets/images/image-macaron-mobile.jpg"
+                />
+                <img
+                  src="/assets/images/image-macaron-desktop.jpg"
+                  alt="macaron breakfast"
+                  class="macaron-img"
+                />
+              </picture>
+            </div>
+            <div class="btn-div">
+              <button class="cart-btn">
+                <img src="/assets/images/icon-add-to-cart.svg" alt="" />Add to
+                cart
+              </button>
+              <button class="btn-value" hidden>
+                <img
+                  src="/assets/images/icon-decrement-quantity.svg"
+                  alt="decrement-svg"
+                  class="decrement-svg"
+                />
+                <span class="value-span">0</span>
+                <img
+                  src="/assets/images/icon-increment-quantity.svg"
+                  alt="increment-svg"
+                  class="increment-svg"
+                />
+              </button>
+            </div>
+          </div>
+          <div class="grid-box box" data-id="Classic Tiramisu">
+            <div class="img-bg">
+              <picture>
+                <source
+                  media="(min-width: 1025px)"
+                  srcset="/assets/images/image-tiramisu-desktop.jpg"
+                />
+                <source
+                  media="(min-width: 768px) and (max-width: 1024px)"
+                  srcset="/assets/images/image-tiramisu-tablet.jpg"
+                />
+                <source
+                  media="(max-width: 767px)"
+                  srcset="/assets/images/image-tiramisu-mobile.jpg"
+                />
+                <img
+                  src="/assets/images/image-tiramisu-desktop.jpg"
+                  alt="waffle breakfast"
+                  class="tiramisu-img"
+                />
+              </picture>
+            </div>
+            <div class="btn-div">
+              <button class="cart-btn">
+                <img src="/assets/images/icon-add-to-cart.svg" alt="" />Add to
+                cart
+              </button>
+              <button class="btn-value" hidden>
+                <img
+                  src="/assets/images/icon-decrement-quantity.svg"
+                  alt="decrement-svg"
+                  class="decrement-svg"
+                />
+                <span class="value-span">0</span>
+                <img
+                  src="/assets/images/icon-increment-quantity.svg"
+                  alt="increment-svg"
+                  class="increment-svg"
+                />
+              </button>
+            </div>
+          </div>
+          <div class="grid-box box" data-id="Pistachio Baklava">
+            <div class="img-bg">
+              <picture>
+                <source
+                  media="(min-width: 1025px)"
+                  srcset="/assets/images/image-baklava-desktop.jpg"
+                />
+                <source
+                  media="(min-width: 768px) and (max-width: 1024px)"
+                  srcset="/assets/images/image-baklava-tablet.jpg"
+                />
+                <source
+                  media="(max-width: 767px)"
+                  srcset="/assets/images/image-baklava-mobile.jpg"
+                />
+                <img
+                  src="/assets/images/image-baklava-desktop.jpg"
+                  alt="Baklava breakfast"
+                  class="baklava-img"
+                />
+              </picture>
+            </div>
+            <div class="btn-div">
+              <button class="cart-btn">
+                <img src="/assets/images/icon-add-to-cart.svg" alt="" />Add to
+                cart
+              </button>
+              <button class="btn-value" hidden>
+                <img
+                  src="/assets/images/icon-decrement-quantity.svg"
+                  alt="decrement-svg"
+                  class="decrement-svg"
+                />
+                <span class="value-span">0</span>
+                <img
+                  src="/assets/images/icon-increment-quantity.svg"
+                  alt="increment-svg"
+                  class="increment-svg"
+                />
+              </button>
+            </div>
+          </div>
+          <div class="grid-box box" data-id="Lemon Meringue Pie">
+            <div class="img-bg">
+              <picture>
+                <source
+                  media="(min-width: 1025px)"
+                  srcset="/assets/images/image-meringue-desktop.jpg"
+                />
+                <source
+                  media="(min-width: 768px) and (max-width: 1024px)"
+                  srcset="/assets/images/image-meringue-tablet.jpg"
+                />
+                <source
+                  media="(max-width: 767px)"
+                  srcset="/assets/images/image-meringue-mobile.jpg"
+                />
+                <img
+                  src="/assets/images/image-meringue-desktop.jpg"
+                  alt="Meringue breakfast"
+                  class="meringue-img"
+                />
+              </picture>
+            </div>
+            <div class="btn-div">
+              <button class="cart-btn">
+                <img src="/assets/images/icon-add-to-cart.svg" alt="" />Add to
+                cart
+              </button>
+              <button class="btn-value" hidden>
+                <img
+                  src="/assets/images/icon-decrement-quantity.svg"
+                  alt="decrement-svg"
+                  class="decrement-svg"
+                />
+                <span class="value-span">0</span>
+                <img
+                  src="/assets/images/icon-increment-quantity.svg"
+                  alt="increment-svg"
+                  class="increment-svg"
+                />
+              </button>
+            </div>
+          </div>
+          <div class="grid-box box" data-id="Red Velvet Cake">
+            <div class="img-bg">
+              <picture>
+                <source
+                  media="(min-width: 1025px)"
+                  srcset="/assets/images/image-cake-desktop.jpg"
+                />
+                <source
+                  media="(min-width: 768px) and (max-width: 1024px)"
+                  srcset="/assets/images/image-cake-tablet.jpg"
+                />
+                <source
+                  media="(max-width: 767px)"
+                  srcset="/assets/images/image-cake-mobile.jpg"
+                />
+                <img
+                  src="/assets/images/image-cake-desktop.jpg"
+                  alt="Red Velvet Cake"
+                  class="velvet-cake-img"
+                />
+              </picture>
+            </div>
+            <div class="btn-div">
+              <button class="cart-btn">
+                <img src="/assets/images/icon-add-to-cart.svg" alt="" />Add to
+                cart
+              </button>
+              <button class="btn-value" hidden>
+                <img
+                  src="/assets/images/icon-decrement-quantity.svg"
+                  alt="decrement-svg"
+                  class="decrement-svg"
+                />
+                <span class="value-span">0</span>
+                <img
+                  src="/assets/images/icon-increment-quantity.svg"
+                  alt="increment-svg"
+                  class="increment-svg"
+                />
+              </button>
+            </div>
+          </div>
+          <div class="grid-box box" data-id="Salted Caramel Brownie">
+            <div class="img-bg">
+              <picture>
+                <source
+                  media="(min-width: 1025px)"
+                  srcset="/assets/images/image-brownie-desktop.jpg"
+                />
+                <source
+                  media="(min-width: 768px) and (max-width: 1024px)"
+                  srcset="/assets/images/image-brownie-tablet.jpg"
+                />
+                <source
+                  media="(max-width: 767px)"
+                  srcset="/assets/images/image-brownie-mobile.jpg"
+                />
+                <img
+                  src="/assets/images/image-brownie-desktop.jpg"
+                  alt="Salted Caramel Brownie"
+                  class="brownie-img"
+                />
+              </picture>
+            </div>
+            <div class="btn-div">
+              <button class="cart-btn">
+                <img src="/assets/images/icon-add-to-cart.svg" alt="" />Add to
+                cart
+              </button>
+              <button class="btn-value" hidden>
+                <img
+                  src="/assets/images/icon-decrement-quantity.svg"
+                  alt="decrement-svg"
+                  class="decrement-svg"
+                />
+                <span class="value-span">0</span>
+                <img
+                  src="/assets/images/icon-increment-quantity.svg"
+                  alt="increment-svg"
+                  class="increment-svg"
+                />
+              </button>
+            </div>
+          </div>
+          <div class="grid-box box" data-id="Vanilla Panna Cotta">
+            <div class="img-bg">
+              <picture>
+                <source
+                  media="(min-width: 1025px)"
+                  srcset="/assets/images/image-panna-cotta-desktop.jpg"
+                />
+                <source
+                  media="(min-width: 768px) and (max-width: 1024px)"
+                  srcset="/assets/images/image-panna-cotta-tablet.jpg"
+                />
+                <source
+                  media="(max-width: 767px)"
+                  srcset="/assets/images/image-panna-cotta-mobile.jpg"
+                />
+                <img
+                  src="/assets/images/image-panna-cotta-desktop.jpg"
+                  alt="Vanilla Panna Cotta"
+                  class="panna-cotta-img"
+                />
+              </picture>
+            </div>
+            <div class="btn-div">
+              <button class="cart-btn">
+                <img
+                  src="/assets/images/icon-add-to-cart.svg"
+                  alt="Cart svg"
+                />Add to cart
+              </button>
+              <button class="btn-value" hidden>
+                <img
+                  src="/assets/images/icon-decrement-quantity.svg"
+                  alt="decrement-svg"
+                  class="decrement-svg"
+                />
+                <span class="value-span">0</span>
+                <img
+                  src="/assets/images/icon-increment-quantity.svg"
+                  alt="increment-svg"
+                  class="increment-svg"
+                />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="display-cart">
+        <div class="display-cart-div">
+          <div class="cart-quantity">
+            <h2 class="cart-h2">
+              Your Cart (<span class="total-item-count">0</span>)
+            </h2>
+          </div>
+          <div id="cart-details-list" class="cart-details-list"></div>
+
+          <div class="empty-cart-state">
+            <div class="illustration-div">
+              <img src="/assets/images/illustration-empty-cart.svg" alt="" />
+            </div>
+            <p>Your added items will appear here</p>
+          </div>
+          <div id="cart-summary-footer" class="cart-summary-footer">
+            <div class="order-total-row">
+              <p>Order Total</p>
+              <p class="order-total-amount-currency">
+                $ <span class="order-total-amount">0.00</span>
+              </p>
+            </div>
+            <div class="delivery-note">
+              <img src="/assets/images/icon-carbon-neutral.svg" alt="" />
+              <p class="delivery-note-p">
+                This is a
+                <span class="delivery-bold">carbon-neutral</span> delivery.
+              </p>
+            </div>
+            <button class="confirm-order-btn" id="confirm-order-btn">
+              Confirm Order
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="attribution">
+      Challenge by
+      <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+      Coded by <a href="https://www.github.com/Aikaykalu17">Aikay Kalu</a>.
+    </footer>
+    <div id="order-modal" class="modal-overlay">
+      <div class="modal-backdrop"></div>
+
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="confirm-cancel">
+            <svg
+              class="check-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="hsl(120, 50%, 30%)"
+              stroke-width="2"
+            >
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <path d="M22 4 12 14.01 9 11.01"></path>
+            </svg>
+
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              class="cancel-svg"
+            >
+              <path
+                d="M18 6L6 18M6 6l12 12"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <h2 class="modal-h2">Order Confirmed</h2>
+          <p class="modal-p">We hope you enjoy your food.</p>
+        </div>
+        <div class="modal-cart-summary"></div>
+        <div class="start-new-order">
+          <button
+            id="start-new-order-btn"
+            class="start-new-order-btn"
+            data-reset="true"
+          >
+            Start New Order
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
